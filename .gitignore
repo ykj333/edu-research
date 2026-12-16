@@ -1,0 +1,14 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+.next/
+*.db*
+*.log
+*.tsbuildinfo
+*key*.txt
+next-env.d.ts
+
+
+qa-home.png
+prisma/cloud.prisma

@@ -1,0 +1,42 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "sqlite"
+ url = "file:./research.db"
+}
+model Member {
+ id Int @id @default(autoincrement())
+ name String @unique
+ password String
+}
+model LoginSession {
+ id String @id
+ user Int
+ name String
+ expires DateTime
+ @@index([expires])
+}
+model Daily {
+ user Int
+ day String
+ used Int @default(0)
+ @@id([user,day])
+}
+model Workspace {
+ id Int @id
+ revision Int @default(0)
+ content String
+}
+model Activity {
+ id String @id
+ project String
+ kind String
+ label String
+ state String
+ remote String?
+ cost Float @default(0)
+ created DateTime @default(now())
+ payload String @default("")
+}
+
